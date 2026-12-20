@@ -1,0 +1,32 @@
+<!-- Pantalla de bienvenida y su ilustración decorativa. -->
+<section class="bienvenida" aria-labelledby="nombre-empresa">
+  <div class="contenido">
+    <svg class="ilustracion" viewBox="0 0 340 260" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="170" cy="125" r="106" fill="var(--bs-primary)" opacity=".07"/>
+      <circle cx="70" cy="59" r="7" fill="var(--bs-primary)" opacity=".16"/>
+      <circle cx="279" cy="77" r="5" fill="var(--bs-primary)" opacity=".2"/>
+      <path d="M263 188h20M273 178v20" stroke="var(--bs-primary)" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+      <rect x="70" y="54" width="205" height="145" rx="12" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M70 83h205" stroke="var(--bs-primary)" stroke-opacity=".3" stroke-width="2"/>
+      <circle cx="87" cy="69" r="3" fill="var(--bs-primary)" opacity=".55"/><circle cx="98" cy="69" r="3" fill="var(--bs-primary)" opacity=".3"/><circle cx="109" cy="69" r="3" fill="var(--bs-primary)" opacity=".2"/>
+      <rect x="88" y="99" width="44" height="78" rx="5" fill="var(--bs-primary)" opacity=".1"/>
+      <path d="M98 112h24M98 123h19M98 134h22M98 145h16" stroke="var(--bs-primary)" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <rect x="145" y="99" width="110" height="28" rx="5" fill="var(--bs-primary)" opacity=".1"/>
+      <path d="M155 110h39M155 117h25" stroke="var(--bs-primary)" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+      <rect x="145" y="137" width="48" height="40" rx="5" stroke="var(--bs-primary)" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M154 165v-8m9 8v-15m9 15v-11m9 11v-20" stroke="var(--bs-primary)" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+      <rect x="202" y="137" width="53" height="40" rx="5" stroke="var(--bs-primary)" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M213 150h30m-30 9h24m-24 9h27" stroke="var(--bs-primary)" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <rect x="35" y="139" width="74" height="91" rx="8" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M49 157h45M49 169h45M49 181h32M49 200h20" stroke="var(--bs-primary)" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="260" cy="190" r="26" fill="var(--bs-body-bg)" stroke="var(--bs-primary)" stroke-opacity=".55" stroke-width="2"/>
+      <circle cx="260" cy="190" r="19" fill="var(--bs-primary)" opacity=".12"/>
+      <path d="m250 190 7 7 13-15" stroke="var(--bs-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p class="saludo">¡Te damos la bienvenida!</p>
+    <h2 id="nombre-empresa">{{ nombre() }}</h2>
+    <p class="descripcion">Tu espacio de trabajo, todo en un solo lugar.</p>
+    <p class="orientacion">Próximamente vas a poder administrar desde este espacio.</p>
+  </div>
+  <p class="firma">Potenciado por ProgramaYa</p>
+</section>

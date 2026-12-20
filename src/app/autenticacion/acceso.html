@@ -1,0 +1,12 @@
+<!-- Pantalla pública para iniciar sesión con Google. -->
+<main class="acceso">
+  <section class="tarjeta" aria-labelledby="titulo-acceso">
+    <img src="/gessi.png" alt="Gessi" class="logo">
+    <h1 id="titulo-acceso">Gessi Admin</h1>
+    <p>Ingresá con la cuenta autorizada para administrar el proyecto.</p>
+    <button type="button" class="btn btn-primary" (click)="ingresar()" [disabled]="cargando()">
+      {{ cargando() ? 'Ingresando…' : 'Continuar con Google' }}
+    </button>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  </section>
+</main>

@@ -1,0 +1,13 @@
+/* Presentación adaptable de la pantalla de bienvenida. */
+:host { display: block; }
+.bienvenida { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(65vh, 40rem); padding: clamp(1.5rem, 5vw, 3.5rem) 1rem 1.5rem; text-align: center; animation: entrada .6s ease-out both; }
+.contenido { width: min(100%, 42rem); }
+.ilustracion { display: block; width: min(100%, 20rem); height: auto; margin: 0 auto 1.5rem; }
+.saludo { margin: 0 0 .5rem; color: var(--bs-secondary-color); font-size: 1.1rem; }
+h2 { margin: 0; color: var(--bs-body-color); font-size: clamp(1.75rem, 5vw, 2.25rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.descripcion { margin: 1rem 0 0; color: var(--bs-secondary-color); font-size: 1rem; }
+.orientacion { margin: .75rem 0 0; color: var(--bs-secondary-color); font-size: .875rem; }
+.firma { margin: 3rem 0 0; color: var(--bs-secondary-color); font-size: .75rem; }
+@keyframes entrada { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .bienvenida { animation: none; } }
+@media (max-width: 575.98px) { .ilustracion { width: min(100%, 15rem); } .firma { margin-top: 2rem; } }

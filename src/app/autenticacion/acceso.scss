@@ -1,0 +1,8 @@
+/* Presentación adaptable de la pantalla de acceso. */
+.acceso { min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; }
+.tarjeta { width: min(100%, 26rem); padding: 2rem; text-align: center; background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 1rem; }
+.logo { max-width: 8rem; max-height: 6rem; object-fit: contain; margin-bottom: 1.5rem; }
+h1 { font-size: 1.75rem; }
+p { color: var(--bs-secondary-color); }
+button { max-width: 100%; }
+.error { color: var(--bs-danger); margin: 1rem 0 0; }

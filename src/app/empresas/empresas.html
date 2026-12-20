@@ -1,0 +1,57 @@
+<!-- Listado y formulario de creación, edición y eliminación de empresas. -->
+<section aria-labelledby="titulo-empresas">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 id="titulo-empresas" class="h4 mb-0">Empresas</h2>
+    <button class="btn btn-primary" type="button" (click)="crear()" [disabled]="ocupado()">Nueva empresa</button>
+  </div>
+  <div class="paneles">
+    <section class="card" aria-label="Listado de empresas">
+      <div class="card-header fw-semibold">Empresas registradas</div>
+      <div class="card-body">
+        @if (!empresas().length && !ocupado()) { <p class="text-body-secondary">No hay empresas para mostrar.</p> }
+        <div class="list-group">
+          @for (empresa of empresas(); track empresa.id) {
+            <button type="button" class="list-group-item list-group-item-action" [class.active]="seleccion() === empresa.id" (click)="editar(empresa.id)" [disabled]="ocupado()">
+              <span class="fw-semibold">{{ empresa.nombre || empresa.id }}</span>
+              @if (empresa.nombre) { <small class="d-block">{{ empresa.id }}</small> }
+            </button>
+          }
+        </div>
+      </div>
+    </section>
+    @if (nuevo() || seleccion()) {
+      <section class="card" aria-labelledby="titulo-editor">
+        <div class="card-header"><h3 id="titulo-editor" class="h5 mb-0">{{ nuevo() ? 'Nueva empresa' : 'Editar empresa' }}</h3></div>
+        <div class="card-body">
+          <label class="form-label" for="empresa-id">Identificación de la empresa</label>
+          <input id="empresa-id" class="form-control mb-3" [ngModel]="nuevo() ? idNuevo : seleccion()" readonly autocomplete="off">
+          @for (campo of campos(); track $index; let i = $index) {
+            <div class="campo mb-3">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <label class="form-label fw-semibold" [for]="'campo-' + i">{{ campo.nombre }}</label>
+                @if (campo.editable && campo.nombre !== 'nombre') { <button type="button" class="btn btn-link btn-sm" (click)="quitarCampo(campo)" [disabled]="ocupado()">{{ campo.eliminado ? 'Restaurar' : 'Quitar campo' }}</button> }
+              </div>
+              @if (campo.nombre === 'nombre' && campo.editable) { <input class="form-control" [id]="'campo-' + i" type="text" maxlength="10" required [ngModel]="textoCampo(campo)" (ngModelChange)="actualizarNombre(campo, $event)" [disabled]="ocupado()"> }
+              @else if (campo.nombre === 'google' && campo.tipo === 'texto') { <input class="form-control" [id]="'campo-' + i" type="email" autocomplete="email" [ngModel]="textoCampo(campo)" (ngModelChange)="actualizarTexto(campo, $event)" [disabled]="ocupado() || !!campo.eliminado"> }
+              @else if (campo.tipo === 'texto') { <textarea class="form-control" [id]="'campo-' + i" rows="2" [ngModel]="textoCampo(campo)" (ngModelChange)="actualizarTexto(campo, $event)" [disabled]="ocupado() || !!campo.eliminado"></textarea> }
+              @else if (campo.tipo === 'numero') { <input class="form-control" [id]="'campo-' + i" type="number" step="any" [ngModel]="campo.valor" (ngModelChange)="actualizarNumero(campo, $event === null ? '' : '' + $event)" [disabled]="ocupado() || !!campo.eliminado"> }
+              @else if (campo.tipo === 'booleano') { <select class="form-select" [id]="'campo-' + i" [(ngModel)]="campo.valor" [disabled]="ocupado() || !!campo.eliminado"><option value="true">Sí</option><option value="false">No</option></select> }
+              @else { <p class="small text-body-secondary">Este campo tiene un tipo de dato que todavía no se puede editar aquí; se conservará sin cambios.</p> }
+              @if (campo.eliminado) { <small class="text-danger">Se eliminará al guardar.</small> }
+            </div>
+          }
+          <div class="input-group mb-3">
+            <input class="form-control" aria-label="Nombre del nuevo campo" placeholder="Nombre del campo" [(ngModel)]="nombreCampo" [disabled]="ocupado()">
+            <button class="btn btn-outline-secondary" type="button" (click)="agregarCampo()" [disabled]="ocupado()">Agregar campo</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" type="button" (click)="guardar()" [disabled]="ocupado()">Guardar empresa</button>
+            @if (!nuevo()) { <button class="btn btn-outline-danger" type="button" (click)="eliminar()" [disabled]="ocupado()">Eliminar empresa</button> }
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+  @if (ocupado()) { <p class="mt-3" role="status">Procesando…</p> }
+  @if (mensaje()) { <p class="mt-3" role="status">{{ mensaje() }}</p> }
+</section>

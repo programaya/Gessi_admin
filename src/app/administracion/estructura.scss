@@ -1,0 +1,17 @@
+/* Distribución adaptable del panel y controles del encabezado. */
+:host { display: block; min-height: 100dvh; }
+.app-wrapper { min-height: 100dvh; }
+.app-sidebar { width: 15rem; }
+.brand-link { display: block; padding: 1rem; color: white; }
+.app-main { min-width: 0; }
+.app-content-header { padding: 2rem .5rem 1.25rem; }
+.acciones-encabezado { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; margin-left: auto; }
+.boton-tema { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: .4rem; }
+.boton-tema svg { width: 1.15rem; height: 1.15rem; }
+h1, .navbar-brand { overflow-wrap: anywhere; }
+@media (max-width: 767.98px) {
+  .app-wrapper { grid-template-areas: 'lte-app-header' 'lte-app-sidebar' 'lte-app-main' 'lte-app-footer'; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; }
+  .app-sidebar { position: static; width: 100%; min-height: auto; transform: none; }
+  .sidebar-brand { display: none; }
+  .sidebar-wrapper { height: auto; padding: .5rem 1rem !important; }
+}

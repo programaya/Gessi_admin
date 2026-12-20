@@ -1,0 +1,5 @@
+/* Distribución adaptable del listado y el editor de empresas. */
+.paneles { display: grid; grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.card, .campo, .list-group-item { min-width: 0; overflow-wrap: anywhere; }
+.valor { font-family: monospace; }
+@media (max-width: 767.98px) { .paneles { grid-template-columns: minmax(0, 1fr); } }

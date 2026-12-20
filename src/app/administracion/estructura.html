@@ -1,0 +1,37 @@
+<!-- Estructura del panel, navegación y acciones de sesión. -->
+<div class="app-wrapper">
+  <header class="app-header navbar bg-body border-bottom">
+    <div class="container-fluid gap-3">
+      <span class="navbar-brand mb-0">Gessi <span class="text-body-secondary fw-normal">/ Admin</span></span>
+      <div class="acciones-encabezado">
+        @if (modoPrueba) {
+          <a class="btn btn-outline-secondary btn-sm" href="https://adminlte.io/themes/v4/" target="_blank" rel="noopener noreferrer">Ver demo AdminLTE <span class="visually-hidden">(abre en una nueva pestaña)</span></a>
+        }
+        <button type="button" class="btn btn-outline-secondary btn-sm boton-tema" (click)="tema.alternar()" [attr.aria-label]="tema.tema() === 'dark' ? 'Activar modo diurno' : 'Activar modo nocturno'" [attr.title]="tema.tema() === 'dark' ? 'Activar modo diurno' : 'Activar modo nocturno'">
+          @if (tema.tema() === 'dark') {
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>
+          } @else {
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2 9 9 0 1 0 20.8 14.2Z"/></svg>
+          }
+        </button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="salir()">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="app-sidebar bg-dark" data-bs-theme="dark" aria-label="Navegación de administración">
+    <div class="sidebar-brand"><span class="brand-link text-decoration-none"><span class="brand-text fw-semibold">Gessi · ADMIN</span></span></div>
+    <nav class="sidebar-wrapper p-3" aria-label="Secciones">
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><button type="button" class="nav-link w-100 text-start" [class.active]="seccion === 'inicio'" [attr.aria-current]="seccion === 'inicio' ? 'page' : null" (click)="seccion = 'inicio'">Inicio</button></li>
+        <li class="nav-item"><button type="button" class="nav-link w-100 text-start" [class.active]="seccion === 'empresas'" [attr.aria-current]="seccion === 'empresas' ? 'page' : null" (click)="seccion = 'empresas'">Empresas</button></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-content-header"><div class="container-fluid"><p class="text-body-secondary mb-1">Administración</p><h1 class="h3 mb-0">Gessi Admin</h1></div></div>
+    <div class="app-content"><div class="container-fluid">@if (seccion === 'inicio') { <app-bienvenida nombre="Gessi Admin" /> } @else { <app-empresas /> }</div></div>
+  </main>
+  <footer class="app-footer text-body-secondary small">Gessi · Admin</footer>
+</div>
